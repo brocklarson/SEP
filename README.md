@@ -64,6 +64,7 @@
         * Three encoder options to compare  
             * 1-D Convolutional Encoder  
             * GRU Encoder  
+            * LSTM Encoder
             * MLP Encoder using catch22 extracted features
         * Anchor selection using hard and semi-hard NSEPs  
             * Refresh hard negative pool every 250 steps as embedding space changes  
@@ -116,7 +117,7 @@
         * XGBoost  
             * TSS: 0.619 ± 0.046 
 
-
+Misc Things I tried that didn't result in improvement
 * Standard loss  
 * Anchored triplet loss (All other anchors of same class used as positives)  
 * Selective detach (Negatives pushed away but positives aren't pull together)  
