@@ -1,17 +1,24 @@
-# Overview   
+# Setup  
 
-### Notebooks
-* preprocessing.ipynb
-    * Load data from csv files
-    * Split into chronological train/val/test sets
-    * Apply a hybrid normalization
-    * Save in processed data directory
-* baseline.ipynb
-    * Apply various classifiers to normalized data
-* triplet_loss.ipynb
-    * Apply triplet loss models to normalized data
+All of the dependencies are listed in the requirements.txt. To install all dependencies, run  
 
-### Pipeline  
+```bash
+pip install -r requirements.txt
+```
+
+## How To Use Notebook  
+ 
+There are 10 input channels in the `dataset/` folder. These represent the raw per-channel OMNI/GOES time series data in gzipped CSVs and are the inputs for the preprocessing step.  
+
+Run the notebook in the following order since subsequent notebooks depend on the output of previous notebooks.  
+
+1. **`preprocessing.ipynb`** — builds the multivariate time series dataset from the raw per-channel CSVs in `dataset/`, and produces the chronological 70/10/20 train/validation/test split used by every downstream experiment.  
+2. **`baseline.ipynb`** - runs various classifiers against the dataset and reports metrics on test set to compare results against final model.  
+3. **`triplet_loss.ipynb`** - applies triplet loss with multiple encoders (CNN, RNN, GRU, LSTM), and then combines varous classifiers with each encoder while performing a Sobol-based search pattern on hyperparameters.  
+3. **`lime.ipynb`** - (Optional) applies a Local Interpretable Model-agnostic Explanation (LIME) system on the triplet loss model established in the previous notebook for the purpose of seeing what the triplet loss model is using to make its predictions. This is not a part of the report and was built purely out of interest and curiosity.    
+
+
+# Pipeline Overview  
 1. Compile 10 raw per-feature CSVs into a usable tensor  
     * Read the last 288 columns from each csv and check for NaN or inf values  
     * Convert labels into a binary classification of SEP and NSEP  
@@ -33,32 +40,8 @@
         * $Xs$ : Log + Z-score
 
 4. Test baseline classifiers  
-    * Logistic Regression 
-        * Tune the C, class_weight, and threshold parameters on validation set, then test on test set
-        * TSS: 0.4297 ± 0.0000  
-    * XGBoost  
-        * Tune the learn_rate, scale_pos_weight, max_depth, min_child_weight, and colsample_bytree, then test on test set
-        * TSS: 0.6545 ± 0.0080  
-    * GRU
-        * Tune the units, dropout, layers, learning rate, and batch size, then test on test set
-        * TSS: 0.5951 ± 0.0323  
-    * SVM
-        * Extract catch22 features and tune the class weight, gamma, and kernel, then test on test set
-        * TSS: 0.4876 ± 0.0000 
-    * MLP
-        * Tune the dropout, weight decay, learning rate, and batch size, then test on test set
-        * TSS: 0.5195 ± 0.0134 
-    * LSTM
-        * Tune the dropout, layers, learning rate, and batch size, then test on test set
-        * TSS: 0.6266 ± 0.0151 
-    * RNN
-        * Tune the dropout, layers, learning rate, and batch size, then test on test set
-        * TSS: 0.6130 ± 0.0318 
-    * CNN
-        * Tune the kernel, dropout, layers, learning rate, and batch size, then test on test set
-        * TSS: 0.4227 ± 0.0751 
 
-5. Triplet Loss  
+5. Implement triplet loss  
     * Configuration   
         * Triplet loss using Euclidean distance  
         * Three encoder options to compare  
@@ -79,7 +62,7 @@
         * How much is contrastive learning adding? 
     * Experiments  
         * Run each classifier without training to ensure triplet loss is adding value  
-        * Random search grid tuning   
+        * Sobol-based search grid tuning   
             * learning rate: 10 ** rng.uniform(-5, -3)  
             * weight decay: 10 ** rng.uniform(-2.5, -1.0)  
             * margin: rng.uniform(0.2, 0.6)  
@@ -104,18 +87,53 @@
                 * colsample bytree: rng.choice([0.3, 0.5, 0.8, 1.0])  
         * Epochs = (steps × batch size) / training set size => (256 * 1000) / 12,455 ≈ 20.6 epochs
             * Approximate because training is done for an amount of gradient steps
-    * Results  
-        * __A random search was conducted to find the best model configuration. The search comprised 15 seeds, repeated across 3 encoders and 2 random state seeds. Each encoder and state was also tested on an untrained model.__  
-        * Logistic Regression  
-            * TSS: 0.667 ± 0.021      
-        * Centroid  
-            * TSS: 0.637 ± 0.026  
-        * kNN  
-            * TSS: 0.637 ± 0.025  
-        * SVM  
-            * TSS: 0.624 ± 0.013   
-        * XGBoost  
-            * TSS: 0.619 ± 0.046 
+
+6. (Optional) Apply LIME model to see model prediction explanations  
+
+
+# Baseline Classification Results  
+
+* Logistic Regression 
+    * Tune the C, class_weight, and threshold parameters on validation set, then test on test set
+    * TSS: 0.4297 ± 0.0000  
+* XGBoost  
+    * Tune the learn_rate, scale_pos_weight, max_depth, min_child_weight, and colsample_bytree, then test on test set
+    * TSS: 0.6545 ± 0.0080  
+* GRU
+    * Tune the units, dropout, layers, learning rate, and batch size, then test on test set
+    * TSS: 0.5951 ± 0.0323  
+* SVM
+    * Extract catch22 features and tune the class weight, gamma, and kernel, then test on test set
+    * TSS: 0.4876 ± 0.0000 
+* MLP
+    * Tune the dropout, weight decay, learning rate, and batch size, then test on test set
+    * TSS: 0.5195 ± 0.0134 
+* LSTM
+    * Tune the dropout, layers, learning rate, and batch size, then test on test set
+    * TSS: 0.6266 ± 0.0151 
+* RNN
+    * Tune the dropout, layers, learning rate, and batch size, then test on test set
+    * TSS: 0.6130 ± 0.0318 
+* CNN
+    * Tune the kernel, dropout, layers, learning rate, and batch size, then test on test set
+    * TSS: 0.4227 ± 0.0751 
+
+# Triplet Loss Results 
+
+5. Implement Triplet Loss  
+    * Logistic Regression  
+        * TSS: 0.667 ± 0.021      
+    * Centroid  
+        * TSS: 0.637 ± 0.026  
+    * kNN  
+        * TSS: 0.637 ± 0.025  
+    * SVM  
+        * TSS: 0.624 ± 0.013   
+    * XGBoost  
+        * TSS: 0.619 ± 0.046 
+
+
+
 
 Misc Things I tried that didn't result in improvement
 * Standard loss  
