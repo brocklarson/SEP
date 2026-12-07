@@ -26,7 +26,7 @@ Run the notebook in the following order since subsequent notebooks depend on the
 
 2. Split dataset chronologically (70/10/20) while maintaining class imbalance across sets  
 
-3. Normalize dataset per feature (Two separate approaches in codebase until I settle on one over the other)  
+3. Normalize dataset per feature 
     * Hybrid normalization where the applied normalization is based on the statistical behavior of the channel  
         * $F$ : Log + Z-score  
         * $N_p$ : Log + Z-score  
@@ -131,24 +131,3 @@ Run the notebook in the following order since subsequent notebooks depend on the
         * TSS: 0.624 ± 0.013   
     * XGBoost  
         * TSS: 0.619 ± 0.046 
-
-
-
-
-Misc Things I tried that didn't result in improvement
-* Standard loss  
-* Anchored triplet loss (All other anchors of same class used as positives)  
-* Selective detach (Negatives pushed away but positives aren't pull together)  
-* Semi-hard negatives
-* Distance-weighted negatives  
-* Refresh triplet pool every so often as the change in embedding space  
-* Exclude examples close in time  
-* Amount of anchors  
-* Amount of negatives per anchor  
-* Learning rate, margin, weight decay, dropout  
-* Early stopping  
-* Feature selection  
-* Multiple encoders  
-* Multiple classifiers  
-* Sobol sampler approach to random search  
-* Increasing historical memory
