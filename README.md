@@ -39,10 +39,10 @@ Run the notebooks **in order**, since each depends on the output of the previous
 
 | Step | Notebook | Description |
 |:----:|----------|-------------|
-| 1 | `preprocessing.ipynb` | Builds the multivariate time series dataset from the raw per-channel CSVs in `dataset/` and produces the chronological 70/10/20 train/validation/test split used by every downstream experiment. |
-| 2 | `baseline.ipynb` | Runs a range of classifiers on the dataset and reports test-set metrics to compare against the final model. |
-| 3 | `triplet_loss.ipynb` | Applies triplet loss with multiple encoders (CNN, RNN, GRU, LSTM), then combines various classifiers with each encoder while running a Sobol-based hyperparameter search. |
-| 4 | `evaluation.ipynb` | Computes evaluation metrics, embedding analysis, and ablation tests using the best reference configuration from triplet loss. |
+| 1 | `1_preprocessing.ipynb` | Builds the multivariate time series dataset from the raw per-channel CSVs in `dataset/` and produces the chronological 70/10/20 train/validation/test split used by every downstream experiment. |
+| 2 | `2_baseline.ipynb` | Runs a range of classifiers on the dataset and reports test-set metrics to compare against the final model. |
+| 3 | `3_triplet_loss.ipynb` | Applies triplet loss with multiple encoders (CNN, RNN, GRU, LSTM), then combines various classifiers with each encoder while running a Sobol-based hyperparameter search. |
+| 4 | `4_evaluation.ipynb` | Computes evaluation metrics, embedding analysis, and ablation tests using the best reference configuration from triplet loss. |
 
 ---
 
