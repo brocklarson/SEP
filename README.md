@@ -15,7 +15,7 @@ Run the notebook in the following order since subsequent notebooks depend on the
 1. **`preprocessing.ipynb`** — builds the multivariate time series dataset from the raw per-channel CSVs in `dataset/`, and produces the chronological 70/10/20 train/validation/test split used by every downstream experiment.  
 2. **`baseline.ipynb`** - runs various classifiers against the dataset and reports metrics on test set to compare results against final model.  
 3. **`triplet_loss.ipynb`** - applies triplet loss with multiple encoders (CNN, RNN, GRU, LSTM), and then combines varous classifiers with each encoder while performing a Sobol-based search pattern on hyperparameters.  
-3. **`lime.ipynb`** - (Optional) applies a Local Interpretable Model-agnostic Explanation (LIME) system on the triplet loss model established in the previous notebook for the purpose of seeing what the triplet loss model is using to make its predictions. This is not a part of the report and was built purely out of interest and curiosity.    
+4. **`evaluation.ipynb`** - applies various evaluation metrics, embedding analysis calculations, and ablation testing using the best reference configuiration from triplet loss. 
 
 
 # Pipeline Overview  
