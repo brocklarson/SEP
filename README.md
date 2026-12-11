@@ -35,7 +35,7 @@ pip install -r requirements.txt
 
 The `dataset/` folder contains 10 input channels: raw per-channel OMNI/GOES time series stored as gzipped CSVs. These are the inputs to the preprocessing step.
 
-Run the notebooks **in order**, since each depends on the output of the previous one.
+Run the notebooks in `src/` **in order**, since each depends on the output of the previous one.
 
 | Step | Notebook | Description |
 |:----:|----------|-------------|
@@ -83,9 +83,9 @@ Classifiers are tuned on the validation set and evaluated on the test set (see [
 
 See [Triplet Loss Configuration](#triplet-loss-configuration) and [Hyperparameter Search](#hyperparameter-search).
 
-### 6. (Optional) Explanations
+### 6. Evaluation
 
-Apply LIME to inspect individual model predictions.
+See [Results](#results) for baselines, ablation study, and embedding analysis.
 
 ---
 
